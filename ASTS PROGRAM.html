@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi Hak Pilih</title>
+  <script>
+    function konfirmasiHakPilih() {
+      // Meminta input dari pengguna
+      let nama = prompt("Masukkan nama Anda:");
+      let umur = prompt("Masukkan umur Anda:");
+      let kewarganegaraan = prompt("Apakah Anda Warga Negara Indonesia? (ya/tidak):");
+
+      // Validasi input dasar
+      if (!nama || !umur || !kewarganegaraan) {
+        alert("⚠️ Semua data harus diisi!");
+        return;
+      }
+
+      umur = parseInt(umur);
+      kewarganegaraan = kewarganegaraan.toLowerCase();
+
+      // Logika konfirmasi hak pilih
+      if (umur >= 17 && kewarganegaraan === "ya") {
+        alert("✅ Halo " + nama + ", Anda memiliki hak pilih.");
+      } else {
+        alert("❌ Maaf " + nama + ", Anda belum memiliki hak pilih.");
+      }
+    }
+
+    // Jalankan fungsi otomatis saat halaman dibuka
+    window.onload = konfirmasiHakPilih;
+  </script>
+</head>
+<body>
+</body>
+</html>
+
